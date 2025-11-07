@@ -167,7 +167,12 @@ export function generateInputTypeClassFromType(
   dirPath: string,
   inputType: DMMF.InputType,
   options: GeneratorOptions,
+  ommitedTypes: { [key: string]: boolean },
 ) {
+  const inputFields = inputType.fields.filter(
+    it => !ommitedTypes[it.selectedInputType.type],
+  );
+
   const filePath = path.resolve(
     dirPath,
     inputsFolderName,
@@ -182,26 +187,26 @@ export function generateInputTypeClassFromType(
   generatePrismaNamespaceImport(sourceFile, options, 2);
   generateCustomScalarsImport(
     sourceFile,
-    inputType.fields.some(field => field.selectedInputType.type === "Bytes"),
+    inputFields.some(field => field.selectedInputType.type === "Bytes"),
     2,
   );
   generateInputsImports(
     sourceFile,
-    inputType.fields
+    inputFields
       .filter(field => field.selectedInputType.location === "inputObjectTypes")
       .map(field => field.selectedInputType.type)
       .filter(fieldType => fieldType !== inputType.typeName),
   );
   generateEnumsImports(
     sourceFile,
-    inputType.fields
+    inputFields
       .map(field => field.selectedInputType)
       .filter(fieldType => fieldType.location === "enumTypes")
       .map(fieldType => fieldType.type as string),
     2,
   );
 
-  const fieldsToEmit = inputType.fields.filter(field => !field.isOmitted);
+  const fieldsToEmit = inputFields.filter(field => !field.isOmitted);
   const mappedFields = fieldsToEmit.filter(field => field.hasMappedName);
 
   sourceFile.addClass({

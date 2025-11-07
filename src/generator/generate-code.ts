@@ -153,6 +153,14 @@ export default async function generateCode(
 
   const resolversDirPath = path.resolve(baseDirPath, resolversFolderName);
   let outputTypesToGenerate: DMMF.OutputType[] = [];
+
+  const ommitedInputTypes = dmmfDocument.schema.inputTypes
+    .filter(it => it.fields.length == 0)
+    .reduce((acc: { [key: string]: boolean }, it) => {
+      acc[it.typeName] = true;
+      return acc;
+    }, {});
+
   if (dmmfDocument.shouldGenerateBlock("outputs")) {
     log("Generating output types...");
     const rootTypes = dmmfDocument.schema.outputTypes.filter(type =>
@@ -197,7 +205,7 @@ export default async function generateCode(
         generateArgsTypeClassFromArgs(
           project,
           path.resolve(resolversDirPath, outputsFolderName),
-          field.args,
+          field.args.filter(a => !ommitedInputTypes[a.selectedInputType.type]),
           field.argsTypeName!,
           dmmfDocument,
           2,
@@ -223,9 +231,18 @@ export default async function generateCode(
 
   if (dmmfDocument.shouldGenerateBlock("inputs")) {
     log("Generating input types...");
-    dmmfDocument.schema.inputTypes.forEach(type =>
-      generateInputTypeClassFromType(project, resolversDirPath, type, options),
-    );
+
+    dmmfDocument.schema.inputTypes
+      .filter(it => !ommitedInputTypes[it.typeName])
+      .forEach(type =>
+        generateInputTypeClassFromType(
+          project,
+          resolversDirPath,
+          type,
+          options,
+          ommitedInputTypes,
+        ),
+      );
     const inputsBarrelExportSourceFile = project.createSourceFile(
       path.resolve(
         baseDirPath,
@@ -238,7 +255,9 @@ export default async function generateCode(
     );
     generateInputsBarrelFile(
       inputsBarrelExportSourceFile,
-      dmmfDocument.schema.inputTypes.map(it => it.typeName),
+      dmmfDocument.schema.inputTypes
+        .filter(it => !ommitedInputTypes[it.typeName])
+        .map(it => it.typeName),
     );
   }
 
@@ -288,7 +307,9 @@ export default async function generateCode(
           generateArgsTypeClassFromArgs(
             project,
             resolverDirPath,
-            field.outputTypeField.args,
+            field.outputTypeField.args.filter(
+              a => !ommitedInputTypes[a.selectedInputType.type],
+            ),
             field.argsTypeName!,
             dmmfDocument,
           );
@@ -448,7 +469,9 @@ export default async function generateCode(
           generateArgsTypeClassFromArgs(
             project,
             resolverDirPath,
-            action.method.args,
+            action.method.args.filter(
+              a => !ommitedInputTypes[a.selectedInputType.type],
+            ),
             action.argsTypeName!,
             dmmfDocument,
           );
