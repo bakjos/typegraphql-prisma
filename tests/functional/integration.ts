@@ -8,6 +8,7 @@ import { graphql } from "graphql";
 import pg from "pg";
 
 import generateArtifactsDirPath from "../helpers/artifacts-dir";
+import loadGeneratedModule from "../helpers/load-generated-module";
 import { getDirectoryStructureString } from "../helpers/structure";
 
 const exec = util.promisify(childProcess.exec);
@@ -27,7 +28,7 @@ describe("generator integration", () => {
       }
 
       generator client {
-        provider = "prisma-client-js"
+        provider = "prisma-client"
         output   = "./generated/client"
       }
 
@@ -87,7 +88,9 @@ describe("generator integration", () => {
       PostCrudResolver,
       UserRelationsResolver,
       PostRelationsResolver,
-    } = require(cwdDirPath + "/generated/type-graphql");
+    } = await loadGeneratedModule(
+      path.join(cwdDirPath, "generated/type-graphql/index.ts"),
+    );
     await buildSchema({
       resolvers: [
         UserCrudResolver,
@@ -171,7 +174,9 @@ describe("generator integration", () => {
     // console.log(prismaMigrateResult);
     // expect(prismaMigrateResult.stderr).toHaveLength(0);
 
-    const { PrismaClient } = require(cwdDirPath + "/generated/client");
+    const { PrismaClient } = await loadGeneratedModule(
+      path.join(cwdDirPath, "generated/client/client.ts"),
+    );
     const prisma = new PrismaClient();
 
     await prisma.user.create({ data: { name: "test1" } });
@@ -195,7 +200,9 @@ describe("generator integration", () => {
       PostCrudResolver,
       UserRelationsResolver,
       PostRelationsResolver,
-    } = require(cwdDirPath + "/generated/type-graphql");
+    } = await loadGeneratedModule(
+      path.join(cwdDirPath, "generated/type-graphql/index.ts"),
+    );
     const graphQLSchema = await buildSchema({
       resolvers: [
         UserCrudResolver,

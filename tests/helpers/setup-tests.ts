@@ -1,7 +1,10 @@
 import path from "path";
 import fs from "fs";
+import { fileURLToPath } from "url";
 
-import removeDir from "../../src/utils/removeDir";
+import removeDir from "../../src/utils/removeDir.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 async function setupTests() {
   const artifactsDirPath = path.join(__dirname, "../artifacts");

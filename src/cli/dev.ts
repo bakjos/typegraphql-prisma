@@ -1,3 +1,2 @@
-#!/usr/bin/env node
-require("ts-node/register/transpile-only");
-require("./generator");
+#!/usr/bin/env node --loader ts-node/esm -experimental-specifier-resolution=node
+import "./generator.ts";

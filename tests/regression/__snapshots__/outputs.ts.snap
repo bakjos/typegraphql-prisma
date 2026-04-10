@@ -3,7 +3,7 @@
 exports[`outputs should properly generate aggregate classes for model with lowercase name: AggregateExample 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 import { ExampleAvgAggregate } from \\"../outputs/ExampleAvgAggregate\\";
 import { ExampleCountAggregate } from \\"../outputs/ExampleCountAggregate\\";
@@ -44,7 +44,7 @@ export class AggregateExample {
 exports[`outputs should properly generate aggregate classes for model with lowercase name: CreateManyAndReturnExample 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"CreateManyAndReturnExample\\", {})
@@ -80,7 +80,7 @@ export class CreateManyAndReturnExample {
 exports[`outputs should properly generate aggregate classes for model with lowercase name: ExampleAvgAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"ExampleAvgAggregate\\", {})
@@ -101,7 +101,7 @@ export class ExampleAvgAggregate {
 exports[`outputs should properly generate aggregate classes for model with lowercase name: ExampleCountAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"ExampleCountAggregate\\", {})
@@ -142,7 +142,7 @@ export class ExampleCountAggregate {
 exports[`outputs should properly generate aggregate classes for model with lowercase name: ExampleMaxAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"ExampleMaxAggregate\\", {})
@@ -178,7 +178,7 @@ export class ExampleMaxAggregate {
 exports[`outputs should properly generate aggregate classes for model with lowercase name: ExampleMinAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"ExampleMinAggregate\\", {})
@@ -214,7 +214,7 @@ export class ExampleMinAggregate {
 exports[`outputs should properly generate aggregate classes for model with lowercase name: ExampleSumAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"ExampleSumAggregate\\", {})
@@ -249,7 +249,7 @@ export { UpdateManyexampleAndReturnOutputType } from \\"./UpdateManyexampleAndRe
 exports[`outputs should properly generate aggregate classes for renamed model: AggregateExample 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 import { ExampleAvgAggregate } from \\"../outputs/ExampleAvgAggregate\\";
 import { ExampleCountAggregate } from \\"../outputs/ExampleCountAggregate\\";
@@ -290,7 +290,7 @@ export class AggregateExample {
 exports[`outputs should properly generate aggregate classes for renamed model: CreateManyAndReturnExample 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"CreateManyAndReturnExample\\", {})
@@ -326,7 +326,7 @@ export class CreateManyAndReturnExample {
 exports[`outputs should properly generate aggregate classes for renamed model: ExampleAvgAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"ExampleAvgAggregate\\", {})
@@ -347,7 +347,7 @@ export class ExampleAvgAggregate {
 exports[`outputs should properly generate aggregate classes for renamed model: ExampleCountAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"ExampleCountAggregate\\", {})
@@ -388,7 +388,7 @@ export class ExampleCountAggregate {
 exports[`outputs should properly generate aggregate classes for renamed model: ExampleMaxAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"ExampleMaxAggregate\\", {})
@@ -424,7 +424,7 @@ export class ExampleMaxAggregate {
 exports[`outputs should properly generate aggregate classes for renamed model: ExampleMinAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"ExampleMinAggregate\\", {})
@@ -460,7 +460,7 @@ export class ExampleMinAggregate {
 exports[`outputs should properly generate aggregate classes for renamed model: ExampleSumAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"ExampleSumAggregate\\", {})
@@ -495,7 +495,7 @@ export { UpdateManySampleAndReturnOutputType } from \\"./UpdateManySampleAndRetu
 exports[`outputs should properly generate count classes for relation fields with args: FirstModelCount 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 import { FirstModelCountSecondModelsFieldArgs } from \\"./args/FirstModelCountSecondModelsFieldArgs\\";
 
@@ -542,7 +542,7 @@ export * from \\"./args\\";
 exports[`outputs should properly generate count classes for relation fields: FirstModelCount 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 import { FirstModelCountSecondModelsFieldArgs } from \\"./args/FirstModelCountSecondModelsFieldArgs\\";
 
@@ -589,7 +589,7 @@ export * from \\"./args\\";
 exports[`outputs should properly generate output type classes: AffectedRowsOutput 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"AffectedRowsOutput\\", {})
@@ -605,7 +605,7 @@ export class AffectedRowsOutput {
 exports[`outputs should properly generate output type classes: AggregateSample 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 import { SampleAvgAggregate } from \\"../outputs/SampleAvgAggregate\\";
 import { SampleCountAggregate } from \\"../outputs/SampleCountAggregate\\";
@@ -646,7 +646,7 @@ export class AggregateSample {
 exports[`outputs should properly generate output type classes: CreateManyAndReturnSample 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"CreateManyAndReturnSample\\", {})
@@ -687,7 +687,7 @@ export class CreateManyAndReturnSample {
 exports[`outputs should properly generate output type classes: SampleAvgAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"SampleAvgAggregate\\", {})
@@ -713,7 +713,7 @@ export class SampleAvgAggregate {
 exports[`outputs should properly generate output type classes: SampleCountAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"SampleCountAggregate\\", {})
@@ -759,7 +759,7 @@ export class SampleCountAggregate {
 exports[`outputs should properly generate output type classes: SampleGroupBy 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 import { SampleAvgAggregate } from \\"../outputs/SampleAvgAggregate\\";
 import { SampleCountAggregate } from \\"../outputs/SampleCountAggregate\\";
@@ -830,7 +830,7 @@ export class SampleGroupBy {
 exports[`outputs should properly generate output type classes: SampleMaxAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"SampleMaxAggregate\\", {})
@@ -866,7 +866,7 @@ export class SampleMaxAggregate {
 exports[`outputs should properly generate output type classes: SampleMinAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"SampleMinAggregate\\", {})
@@ -902,7 +902,7 @@ export class SampleMinAggregate {
 exports[`outputs should properly generate output type classes: SampleSumAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"SampleSumAggregate\\", {})
@@ -942,7 +942,7 @@ export { UpdateManySampleAndReturnOutputType } from \\"./UpdateManySampleAndRetu
 exports[`outputs when \`emitIsAbstract\` generator option is enabled should properly generate count object type class decorator options: FirstModelCount 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 import { FirstModelCountSecondModelsFieldArgs } from \\"./args/FirstModelCountSecondModelsFieldArgs\\";
 
@@ -966,7 +966,7 @@ export class FirstModelCount {
 exports[`outputs when customPrismaImportPath option is set should properly generate output type classes: AggregateSample 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../test/import\\";
+import { Prisma } from \\"../../../test/import/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 import { SampleAvgAggregate } from \\"../outputs/SampleAvgAggregate\\";
 import { SampleCountAggregate } from \\"../outputs/SampleCountAggregate\\";
@@ -1007,7 +1007,7 @@ export class AggregateSample {
 exports[`outputs when simpleResolvers option is enabled should properly generate output type classes: AffectedRowsOutput 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"AffectedRowsOutput\\", {
@@ -1025,7 +1025,7 @@ export class AffectedRowsOutput {
 exports[`outputs when simpleResolvers option is enabled should properly generate output type classes: AggregateSample 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 import { SampleAvgAggregate } from \\"../outputs/SampleAvgAggregate\\";
 import { SampleCountAggregate } from \\"../outputs/SampleCountAggregate\\";
@@ -1068,7 +1068,7 @@ export class AggregateSample {
 exports[`outputs when simpleResolvers option is enabled should properly generate output type classes: SampleAvgAggregate 1`] = `
 "import * as TypeGraphQL from \\"type-graphql\\";
 import * as GraphQLScalars from \\"graphql-scalars\\";
-import { Prisma } from \\"../../../../helpers/prisma-client-mock\\";
+import { Prisma } from \\"../../../../helpers/prisma-client-mock/client\\";
 import { DecimalJSScalar } from \\"../../scalars\\";
 
 @TypeGraphQL.ObjectType(\\"SampleAvgAggregate\\", {

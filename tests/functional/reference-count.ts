@@ -5,6 +5,7 @@ import { graphql, GraphQLSchema } from "graphql";
 
 import generateArtifactsDirPath from "../helpers/artifacts-dir";
 import { generateCodeFromSchema } from "../helpers/generate-code";
+import loadGeneratedModule from "../helpers/load-generated-module";
 
 describe("relation counts querying", () => {
   let outputDirPath: string;
@@ -42,7 +43,7 @@ describe("relation counts querying", () => {
       PostRelationsResolver,
       UserCrudResolver,
       PostCrudResolver,
-    } = require(outputDirPath);
+    } = await loadGeneratedModule(outputDirPath + "/index.ts");
 
     graphQLSchema = await buildSchema({
       resolvers: [

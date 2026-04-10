@@ -8,13 +8,13 @@ import {
   transformEnums,
   generateRelationModel,
 } from "./transform";
-import { GeneratorOptions } from "../options";
-import { EmitBlockKind } from "../emit-block";
+import type { GeneratorOptions } from "../options";
+import type { EmitBlockKind } from "../emit-block";
 
-const RESERVED_KEYWORDS: string[] = ["async", "await", "using"];
+const RESERVED_KEYWORDS = ["async", "await", "using"];
 
 export class DmmfDocument implements DMMF.Document {
-  private readonly models: DMMF.Model[];
+  private models: DMMF.Model[];
   datamodel: DMMF.Datamodel;
   schema: DMMF.Schema;
   enums: DMMF.Enum[];

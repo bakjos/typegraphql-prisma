@@ -25,7 +25,7 @@ export default function generateObjectTypeClassFromModel(
   project: Project,
   baseDirPath: string,
   model: DMMF.Model,
-  modelOutputType: DMMF.OutputType,
+  modelOutputType: DMMF.OutputType | undefined,
   dmmfDocument: DmmfDocument,
 ) {
   const dirPath = path.resolve(baseDirPath, modelsFolderName);
@@ -60,7 +60,7 @@ export default function generateObjectTypeClassFromModel(
       .map(field => field.type),
   );
 
-  const countField = modelOutputType.fields.find(it => it.name === "_count");
+  const countField = modelOutputType!.fields.find(it => it.name === "_count");
   const shouldEmitCountField =
     countField !== undefined &&
     dmmfDocument.shouldGenerateBlock("crudResolvers");

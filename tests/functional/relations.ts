@@ -5,6 +5,7 @@ import { graphql, GraphQLSchema } from "graphql";
 
 import generateArtifactsDirPath from "../helpers/artifacts-dir";
 import { generateCodeFromSchema } from "../helpers/generate-code";
+import loadGeneratedModule from "../helpers/load-generated-module";
 
 describe("relations resolvers execution", () => {
   describe("single primary key", () => {
@@ -41,7 +42,7 @@ describe("relations resolvers execution", () => {
         PostRelationsResolver,
         User,
         Post,
-      } = require(outputDirPath);
+      } = await loadGeneratedModule(outputDirPath + "/index.ts");
       @Resolver()
       class CustomResolver {
         @Query(_returns => [User])
@@ -306,7 +307,9 @@ describe("relations resolvers execution", () => {
         }
       `;
       await generateCodeFromSchema(prismaSchema, { outputDirPath });
-      const { PostRelationsResolver, Post } = require(outputDirPath);
+      const { PostRelationsResolver, Post } = await loadGeneratedModule(
+        outputDirPath + "/index.ts",
+      );
       @Resolver()
       class CustomResolver {
         @Query(_returns => Post)
@@ -397,7 +400,9 @@ describe("relations resolvers execution", () => {
         }
       `;
       await generateCodeFromSchema(prismaSchema, { outputDirPath });
-      const { PostRelationsResolver, Post } = require(outputDirPath);
+      const { PostRelationsResolver, Post } = await loadGeneratedModule(
+        outputDirPath + "/index.ts",
+      );
       @Resolver()
       class CustomResolver {
         @Query(_returns => Post)
@@ -488,7 +493,9 @@ describe("relations resolvers execution", () => {
         }
       `;
       await generateCodeFromSchema(prismaSchema, { outputDirPath });
-      const { PostRelationsResolver, Post } = require(outputDirPath);
+      const { PostRelationsResolver, Post } = await loadGeneratedModule(
+        outputDirPath + "/index.ts",
+      );
       @Resolver()
       class CustomResolver {
         @Query(_returns => Post)

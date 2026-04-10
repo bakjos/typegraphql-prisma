@@ -2199,307 +2199,305 @@ export class UserCrudResolver {
 `;
 
 exports[`crud when emitTranspiledCode is set to true should properly generate imports in js files for resolver classes: UserCrudResolver 1`] = `
-"\\"use strict\\";
-Object.defineProperty(exports, \\"__esModule\\", { value: true });
-exports.UserCrudResolver = void 0;
-const tslib_1 = require(\\"tslib\\");
-const TypeGraphQL = tslib_1.__importStar(require(\\"type-graphql\\"));
-const AggregateUserArgs_1 = require(\\"./args/AggregateUserArgs\\");
-const CreateManyAndReturnUserArgs_1 = require(\\"./args/CreateManyAndReturnUserArgs\\");
-const CreateManyUserArgs_1 = require(\\"./args/CreateManyUserArgs\\");
-const CreateOneUserArgs_1 = require(\\"./args/CreateOneUserArgs\\");
-const DeleteManyUserArgs_1 = require(\\"./args/DeleteManyUserArgs\\");
-const DeleteOneUserArgs_1 = require(\\"./args/DeleteOneUserArgs\\");
-const FindFirstUserArgs_1 = require(\\"./args/FindFirstUserArgs\\");
-const FindFirstUserOrThrowArgs_1 = require(\\"./args/FindFirstUserOrThrowArgs\\");
-const FindManyUserArgs_1 = require(\\"./args/FindManyUserArgs\\");
-const FindUniqueUserArgs_1 = require(\\"./args/FindUniqueUserArgs\\");
-const FindUniqueUserOrThrowArgs_1 = require(\\"./args/FindUniqueUserOrThrowArgs\\");
-const GroupByUserArgs_1 = require(\\"./args/GroupByUserArgs\\");
-const UpdateManyUserArgs_1 = require(\\"./args/UpdateManyUserArgs\\");
-const UpdateOneUserArgs_1 = require(\\"./args/UpdateOneUserArgs\\");
-const UpsertOneUserArgs_1 = require(\\"./args/UpsertOneUserArgs\\");
-const helpers_1 = require(\\"../../../helpers\\");
-const User_1 = require(\\"../../../models/User\\");
-const AffectedRowsOutput_1 = require(\\"../../outputs/AffectedRowsOutput\\");
-const AggregateUser_1 = require(\\"../../outputs/AggregateUser\\");
-const CreateManyAndReturnUser_1 = require(\\"../../outputs/CreateManyAndReturnUser\\");
-const UserGroupBy_1 = require(\\"../../outputs/UserGroupBy\\");
+"var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q;
+import { __decorate, __metadata, __param } from \\"tslib\\";
+import * as TypeGraphQL from \\"type-graphql\\";
+import { AggregateUserArgs } from \\"./args/AggregateUserArgs\\";
+import { CreateManyAndReturnUserArgs } from \\"./args/CreateManyAndReturnUserArgs\\";
+import { CreateManyUserArgs } from \\"./args/CreateManyUserArgs\\";
+import { CreateOneUserArgs } from \\"./args/CreateOneUserArgs\\";
+import { DeleteManyUserArgs } from \\"./args/DeleteManyUserArgs\\";
+import { DeleteOneUserArgs } from \\"./args/DeleteOneUserArgs\\";
+import { FindFirstUserArgs } from \\"./args/FindFirstUserArgs\\";
+import { FindFirstUserOrThrowArgs } from \\"./args/FindFirstUserOrThrowArgs\\";
+import { FindManyUserArgs } from \\"./args/FindManyUserArgs\\";
+import { FindUniqueUserArgs } from \\"./args/FindUniqueUserArgs\\";
+import { FindUniqueUserOrThrowArgs } from \\"./args/FindUniqueUserOrThrowArgs\\";
+import { GroupByUserArgs } from \\"./args/GroupByUserArgs\\";
+import { UpdateManyUserArgs } from \\"./args/UpdateManyUserArgs\\";
+import { UpdateOneUserArgs } from \\"./args/UpdateOneUserArgs\\";
+import { UpsertOneUserArgs } from \\"./args/UpsertOneUserArgs\\";
+import { transformInfoIntoPrismaArgs, getPrismaFromContext, transformCountFieldIntoSelectRelationsCount } from \\"../../../helpers\\";
+import { User } from \\"../../../models/User\\";
+import { AffectedRowsOutput } from \\"../../outputs/AffectedRowsOutput\\";
+import { AggregateUser } from \\"../../outputs/AggregateUser\\";
+import { CreateManyAndReturnUser } from \\"../../outputs/CreateManyAndReturnUser\\";
+import { UserGroupBy } from \\"../../outputs/UserGroupBy\\";
 let UserCrudResolver = class UserCrudResolver {
     async aggregateUser(ctx, info, args) {
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.aggregate({
+        return getPrismaFromContext(ctx).user.aggregate({
             ...args,
-            ...(0, helpers_1.transformInfoIntoPrismaArgs)(info),
+            ...transformInfoIntoPrismaArgs(info),
         });
     }
     async createManyUser(ctx, info, args) {
-        const { _count } = (0, helpers_1.transformInfoIntoPrismaArgs)(info);
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.createMany({
+        const { _count } = transformInfoIntoPrismaArgs(info);
+        return getPrismaFromContext(ctx).user.createMany({
             ...args,
-            ...(_count && (0, helpers_1.transformCountFieldIntoSelectRelationsCount)(_count)),
+            ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
         });
     }
     async createManyAndReturnUser(ctx, info, args) {
-        const { _count } = (0, helpers_1.transformInfoIntoPrismaArgs)(info);
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.createManyAndReturn({
+        const { _count } = transformInfoIntoPrismaArgs(info);
+        return getPrismaFromContext(ctx).user.createManyAndReturn({
             ...args,
-            ...(_count && (0, helpers_1.transformCountFieldIntoSelectRelationsCount)(_count)),
+            ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
         });
     }
     async createOneUser(ctx, info, args) {
-        const { _count } = (0, helpers_1.transformInfoIntoPrismaArgs)(info);
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.create({
+        const { _count } = transformInfoIntoPrismaArgs(info);
+        return getPrismaFromContext(ctx).user.create({
             ...args,
-            ...(_count && (0, helpers_1.transformCountFieldIntoSelectRelationsCount)(_count)),
+            ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
         });
     }
     async deleteManyUser(ctx, info, args) {
-        const { _count } = (0, helpers_1.transformInfoIntoPrismaArgs)(info);
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.deleteMany({
+        const { _count } = transformInfoIntoPrismaArgs(info);
+        return getPrismaFromContext(ctx).user.deleteMany({
             ...args,
-            ...(_count && (0, helpers_1.transformCountFieldIntoSelectRelationsCount)(_count)),
+            ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
         });
     }
     async deleteOneUser(ctx, info, args) {
-        const { _count } = (0, helpers_1.transformInfoIntoPrismaArgs)(info);
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.delete({
+        const { _count } = transformInfoIntoPrismaArgs(info);
+        return getPrismaFromContext(ctx).user.delete({
             ...args,
-            ...(_count && (0, helpers_1.transformCountFieldIntoSelectRelationsCount)(_count)),
+            ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
         });
     }
     async findFirstUser(ctx, info, args) {
-        const { _count } = (0, helpers_1.transformInfoIntoPrismaArgs)(info);
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.findFirst({
+        const { _count } = transformInfoIntoPrismaArgs(info);
+        return getPrismaFromContext(ctx).user.findFirst({
             ...args,
-            ...(_count && (0, helpers_1.transformCountFieldIntoSelectRelationsCount)(_count)),
+            ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
         });
     }
     async findFirstUserOrThrow(ctx, info, args) {
-        const { _count } = (0, helpers_1.transformInfoIntoPrismaArgs)(info);
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.findFirstOrThrow({
+        const { _count } = transformInfoIntoPrismaArgs(info);
+        return getPrismaFromContext(ctx).user.findFirstOrThrow({
             ...args,
-            ...(_count && (0, helpers_1.transformCountFieldIntoSelectRelationsCount)(_count)),
+            ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
         });
     }
     async users(ctx, info, args) {
-        const { _count } = (0, helpers_1.transformInfoIntoPrismaArgs)(info);
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.findMany({
+        const { _count } = transformInfoIntoPrismaArgs(info);
+        return getPrismaFromContext(ctx).user.findMany({
             ...args,
-            ...(_count && (0, helpers_1.transformCountFieldIntoSelectRelationsCount)(_count)),
+            ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
         });
     }
     async user(ctx, info, args) {
-        const { _count } = (0, helpers_1.transformInfoIntoPrismaArgs)(info);
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.findUnique({
+        const { _count } = transformInfoIntoPrismaArgs(info);
+        return getPrismaFromContext(ctx).user.findUnique({
             ...args,
-            ...(_count && (0, helpers_1.transformCountFieldIntoSelectRelationsCount)(_count)),
+            ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
         });
     }
     async getUser(ctx, info, args) {
-        const { _count } = (0, helpers_1.transformInfoIntoPrismaArgs)(info);
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.findUniqueOrThrow({
+        const { _count } = transformInfoIntoPrismaArgs(info);
+        return getPrismaFromContext(ctx).user.findUniqueOrThrow({
             ...args,
-            ...(_count && (0, helpers_1.transformCountFieldIntoSelectRelationsCount)(_count)),
+            ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
         });
     }
     async groupByUser(ctx, info, args) {
-        const { _count, _avg, _sum, _min, _max } = (0, helpers_1.transformInfoIntoPrismaArgs)(info);
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.groupBy({
+        const { _count, _avg, _sum, _min, _max } = transformInfoIntoPrismaArgs(info);
+        return getPrismaFromContext(ctx).user.groupBy({
             ...args,
             ...Object.fromEntries(Object.entries({ _count, _avg, _sum, _min, _max }).filter(([_, v]) => v != null)),
         });
     }
     async updateManyUser(ctx, info, args) {
-        const { _count } = (0, helpers_1.transformInfoIntoPrismaArgs)(info);
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.updateMany({
+        const { _count } = transformInfoIntoPrismaArgs(info);
+        return getPrismaFromContext(ctx).user.updateMany({
             ...args,
-            ...(_count && (0, helpers_1.transformCountFieldIntoSelectRelationsCount)(_count)),
+            ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
         });
     }
     async updateOneUser(ctx, info, args) {
-        const { _count } = (0, helpers_1.transformInfoIntoPrismaArgs)(info);
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.update({
+        const { _count } = transformInfoIntoPrismaArgs(info);
+        return getPrismaFromContext(ctx).user.update({
             ...args,
-            ...(_count && (0, helpers_1.transformCountFieldIntoSelectRelationsCount)(_count)),
+            ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
         });
     }
     async upsertOneUser(ctx, info, args) {
-        const { _count } = (0, helpers_1.transformInfoIntoPrismaArgs)(info);
-        return (0, helpers_1.getPrismaFromContext)(ctx).user.upsert({
+        const { _count } = transformInfoIntoPrismaArgs(info);
+        return getPrismaFromContext(ctx).user.upsert({
             ...args,
-            ...(_count && (0, helpers_1.transformCountFieldIntoSelectRelationsCount)(_count)),
+            ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
         });
     }
 };
-exports.UserCrudResolver = UserCrudResolver;
-tslib_1.__decorate([
-    TypeGraphQL.Query(_returns => AggregateUser_1.AggregateUser, {
+__decorate([
+    TypeGraphQL.Query(_returns => AggregateUser, {
         nullable: false
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, AggregateUserArgs_1.AggregateUserArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_a = typeof AggregateUserArgs !== \\"undefined\\" && AggregateUserArgs) === \\"function\\" ? _a : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"aggregateUser\\", null);
-tslib_1.__decorate([
-    TypeGraphQL.Mutation(_returns => AffectedRowsOutput_1.AffectedRowsOutput, {
+__decorate([
+    TypeGraphQL.Mutation(_returns => AffectedRowsOutput, {
         nullable: false
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, CreateManyUserArgs_1.CreateManyUserArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_b = typeof CreateManyUserArgs !== \\"undefined\\" && CreateManyUserArgs) === \\"function\\" ? _b : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"createManyUser\\", null);
-tslib_1.__decorate([
-    TypeGraphQL.Mutation(_returns => [CreateManyAndReturnUser_1.CreateManyAndReturnUser], {
+__decorate([
+    TypeGraphQL.Mutation(_returns => [CreateManyAndReturnUser], {
         nullable: false
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, CreateManyAndReturnUserArgs_1.CreateManyAndReturnUserArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_c = typeof CreateManyAndReturnUserArgs !== \\"undefined\\" && CreateManyAndReturnUserArgs) === \\"function\\" ? _c : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"createManyAndReturnUser\\", null);
-tslib_1.__decorate([
-    TypeGraphQL.Mutation(_returns => User_1.User, {
+__decorate([
+    TypeGraphQL.Mutation(_returns => User, {
         nullable: false
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, CreateOneUserArgs_1.CreateOneUserArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_d = typeof CreateOneUserArgs !== \\"undefined\\" && CreateOneUserArgs) === \\"function\\" ? _d : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"createOneUser\\", null);
-tslib_1.__decorate([
-    TypeGraphQL.Mutation(_returns => AffectedRowsOutput_1.AffectedRowsOutput, {
+__decorate([
+    TypeGraphQL.Mutation(_returns => AffectedRowsOutput, {
         nullable: false
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, DeleteManyUserArgs_1.DeleteManyUserArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_e = typeof DeleteManyUserArgs !== \\"undefined\\" && DeleteManyUserArgs) === \\"function\\" ? _e : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"deleteManyUser\\", null);
-tslib_1.__decorate([
-    TypeGraphQL.Mutation(_returns => User_1.User, {
+__decorate([
+    TypeGraphQL.Mutation(_returns => User, {
         nullable: true
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, DeleteOneUserArgs_1.DeleteOneUserArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_f = typeof DeleteOneUserArgs !== \\"undefined\\" && DeleteOneUserArgs) === \\"function\\" ? _f : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"deleteOneUser\\", null);
-tslib_1.__decorate([
-    TypeGraphQL.Query(_returns => User_1.User, {
+__decorate([
+    TypeGraphQL.Query(_returns => User, {
         nullable: true
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, FindFirstUserArgs_1.FindFirstUserArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_g = typeof FindFirstUserArgs !== \\"undefined\\" && FindFirstUserArgs) === \\"function\\" ? _g : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"findFirstUser\\", null);
-tslib_1.__decorate([
-    TypeGraphQL.Query(_returns => User_1.User, {
+__decorate([
+    TypeGraphQL.Query(_returns => User, {
         nullable: true
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, FindFirstUserOrThrowArgs_1.FindFirstUserOrThrowArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_h = typeof FindFirstUserOrThrowArgs !== \\"undefined\\" && FindFirstUserOrThrowArgs) === \\"function\\" ? _h : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"findFirstUserOrThrow\\", null);
-tslib_1.__decorate([
-    TypeGraphQL.Query(_returns => [User_1.User], {
+__decorate([
+    TypeGraphQL.Query(_returns => [User], {
         nullable: false
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, FindManyUserArgs_1.FindManyUserArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_j = typeof FindManyUserArgs !== \\"undefined\\" && FindManyUserArgs) === \\"function\\" ? _j : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"users\\", null);
-tslib_1.__decorate([
-    TypeGraphQL.Query(_returns => User_1.User, {
+__decorate([
+    TypeGraphQL.Query(_returns => User, {
         nullable: true
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, FindUniqueUserArgs_1.FindUniqueUserArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_k = typeof FindUniqueUserArgs !== \\"undefined\\" && FindUniqueUserArgs) === \\"function\\" ? _k : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"user\\", null);
-tslib_1.__decorate([
-    TypeGraphQL.Query(_returns => User_1.User, {
+__decorate([
+    TypeGraphQL.Query(_returns => User, {
         nullable: true
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, FindUniqueUserOrThrowArgs_1.FindUniqueUserOrThrowArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_l = typeof FindUniqueUserOrThrowArgs !== \\"undefined\\" && FindUniqueUserOrThrowArgs) === \\"function\\" ? _l : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"getUser\\", null);
-tslib_1.__decorate([
-    TypeGraphQL.Query(_returns => [UserGroupBy_1.UserGroupBy], {
+__decorate([
+    TypeGraphQL.Query(_returns => [UserGroupBy], {
         nullable: false
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, GroupByUserArgs_1.GroupByUserArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_m = typeof GroupByUserArgs !== \\"undefined\\" && GroupByUserArgs) === \\"function\\" ? _m : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"groupByUser\\", null);
-tslib_1.__decorate([
-    TypeGraphQL.Mutation(_returns => AffectedRowsOutput_1.AffectedRowsOutput, {
+__decorate([
+    TypeGraphQL.Mutation(_returns => AffectedRowsOutput, {
         nullable: false
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, UpdateManyUserArgs_1.UpdateManyUserArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_o = typeof UpdateManyUserArgs !== \\"undefined\\" && UpdateManyUserArgs) === \\"function\\" ? _o : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"updateManyUser\\", null);
-tslib_1.__decorate([
-    TypeGraphQL.Mutation(_returns => User_1.User, {
+__decorate([
+    TypeGraphQL.Mutation(_returns => User, {
         nullable: true
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, UpdateOneUserArgs_1.UpdateOneUserArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_p = typeof UpdateOneUserArgs !== \\"undefined\\" && UpdateOneUserArgs) === \\"function\\" ? _p : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"updateOneUser\\", null);
-tslib_1.__decorate([
-    TypeGraphQL.Mutation(_returns => User_1.User, {
+__decorate([
+    TypeGraphQL.Mutation(_returns => User, {
         nullable: false
     }),
-    tslib_1.__param(0, TypeGraphQL.Ctx()),
-    tslib_1.__param(1, TypeGraphQL.Info()),
-    tslib_1.__param(2, TypeGraphQL.Args()),
-    tslib_1.__metadata(\\"design:type\\", Function),
-    tslib_1.__metadata(\\"design:paramtypes\\", [Object, Object, UpsertOneUserArgs_1.UpsertOneUserArgs]),
-    tslib_1.__metadata(\\"design:returntype\\", Promise)
+    __param(0, TypeGraphQL.Ctx()),
+    __param(1, TypeGraphQL.Info()),
+    __param(2, TypeGraphQL.Args()),
+    __metadata(\\"design:type\\", Function),
+    __metadata(\\"design:paramtypes\\", [Object, Object, typeof (_q = typeof UpsertOneUserArgs !== \\"undefined\\" && UpsertOneUserArgs) === \\"function\\" ? _q : Object]),
+    __metadata(\\"design:returntype\\", Promise)
 ], UserCrudResolver.prototype, \\"upsertOneUser\\", null);
-exports.UserCrudResolver = UserCrudResolver = tslib_1.__decorate([
-    TypeGraphQL.Resolver(_of => User_1.User)
+UserCrudResolver = __decorate([
+    TypeGraphQL.Resolver(_of => User)
 ], UserCrudResolver);
+export { UserCrudResolver };
 "
 `;
 

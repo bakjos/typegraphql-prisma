@@ -1,4 +1,7 @@
 import * as semVer from "semver";
+import { createRequire } from "module";
+
+const require = createRequire(import.meta.url);
 
 function shouldSkipPrismaVersionCheck() {
   const value = process.env.SKIP_PRISMA_VERSION_CHECK;

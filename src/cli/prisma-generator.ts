@@ -1,5 +1,7 @@
-import { GeneratorOptions } from "@prisma/generator-helper";
-import { getDMMF, parseEnvValue } from "@prisma/internals";
+import type { GeneratorOptions } from "@prisma/generator-helper";
+import pkg from "@prisma/internals";
+
+const { getDMMF, parseEnvValue } = pkg;
 import { promises as asyncFs } from "fs";
 import path from "path";
 
@@ -18,18 +20,19 @@ import {
 } from "./helpers";
 
 export async function generate(options: GeneratorOptions) {
+  console.log("[type-graphql generator] Starting generation...", options);
   const outputDir = parseEnvValue(options.generator.output!);
   await asyncFs.mkdir(outputDir, { recursive: true });
   await removeDir(outputDir, true);
 
   const prismaClientProvider = options.otherGenerators.find(
-    it => parseEnvValue(it.provider) === "prisma-client-js",
+    it => parseEnvValue(it.provider) === "prisma-client",
   )!;
   const prismaClientPath = parseEnvValue(prismaClientProvider.output!);
   const prismaClientDmmf = await getDMMF({
     datamodel: options.datamodel,
     previewFeatures: prismaClientProvider.previewFeatures,
-  });
+  } as never);
 
   const generatorConfig = options.generator.config;
   // TODO: make this type `?-` and `| undefined`

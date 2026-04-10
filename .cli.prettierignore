@@ -11,5 +11,3 @@ tests/artifacts
 
 **/prisma/generated/**/*
 **/prisma/migrations/**/*
-prisma-client-mock.js
-prisma-client-mock.d.ts

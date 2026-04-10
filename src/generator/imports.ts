@@ -16,9 +16,9 @@ import {
   crudResolversFolderName,
   relationsResolversFolderName,
 } from "./config";
-import { GenerateMappingData } from "./types";
-import { GeneratorOptions } from "./options";
-import { EmitBlockKind } from "./emit-block";
+import type { GenerateMappingData } from "./types";
+import type { GeneratorOptions } from "./options";
+import type { EmitBlockKind } from "./emit-block";
 
 export function generateTypeGraphQLImport(sourceFile: SourceFile) {
   sourceFile.addImportDeclaration({
@@ -97,7 +97,8 @@ export function generatePrismaNamespaceImport(
         path.posix.join(
           ...Array(level).fill(".."),
           options.customPrismaImportPath ?? options.relativePrismaOutputPath,
-        ),
+        ) +
+        "/client",
     namedImports: ["Prisma"],
   });
 }

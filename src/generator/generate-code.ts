@@ -1,5 +1,10 @@
 import type { DMMF as PrismaDMMF } from "@prisma/generator-helper";
-import { Project, ScriptTarget, ModuleKind, CompilerOptions } from "ts-morph";
+import {
+  Project,
+  ScriptTarget,
+  ModuleKind,
+  ModuleResolutionKind,
+} from "ts-morph";
 import path from "path";
 import { exec } from "node:child_process";
 import { promisify } from "node:util";
@@ -36,7 +41,7 @@ import {
   generateResolversIndexFile,
   generateResolversActionsBarrelFile,
 } from "./imports";
-import {
+import type {
   InternalGeneratorOptions,
   ExternalGeneratorOptions,
   GeneratorOptions,
@@ -45,20 +50,21 @@ import { DmmfDocument } from "./dmmf/dmmf-document";
 import generateArgsTypeClassFromArgs from "./args-class";
 import generateActionResolverClass from "./resolvers/separate-action";
 import { ensureInstalledCorrectPrismaPackage } from "../utils/prisma-version";
-import { GenerateMappingData } from "./types";
+import type { GenerateMappingData } from "./types";
 import { generateEnhanceMap } from "./generate-enhance";
 import { generateCustomScalars } from "./generate-scalars";
 import { generateHelpersFile } from "./generate-helpers";
 import { DMMF } from "./dmmf/types";
 import { getBlocksToEmit } from "./emit-block";
 
-const baseCompilerOptions: CompilerOptions = {
-  target: ScriptTarget.ES2021,
-  module: ModuleKind.CommonJS,
+const baseCompilerOptions = {
+  target: ScriptTarget.ES2023,
+  module: ModuleKind.ESNext,
   emitDecoratorMetadata: true,
   experimentalDecorators: true,
   esModuleInterop: true,
   skipLibCheck: true,
+  moduleResolution: ModuleResolutionKind.NodeNext,
 };
 
 export default async function generateCode(
@@ -131,7 +137,7 @@ export default async function generateCode(
     dmmfDocument.datamodel.models.forEach(model => {
       const modelOutputType = dmmfDocument.schema.outputTypes.find(
         type => type.name === model.name,
-      )!;
+      );
       return generateObjectTypeClassFromModel(
         project,
         baseDirPath,

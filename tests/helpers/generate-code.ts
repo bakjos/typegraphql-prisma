@@ -1,10 +1,13 @@
 import path from "path";
+import { fileURLToPath } from "url";
 import generateCode from "../../src/generator/generate-code";
-import {
+import type {
   ExternalGeneratorOptions,
   InternalGeneratorOptions,
 } from "../../src/generator/options";
 import getPrismaClientDmmfFromPrismaSchema from "./dmmf";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 type SupportedPreviewFeatures = "fullTextSearchPostgres";
 

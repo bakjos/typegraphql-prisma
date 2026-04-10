@@ -1,14 +1,18 @@
 /** @type {import('jest').Config} */
 const config = {
+  preset: "ts-jest/presets/default-esm",
+  setupFiles: ["<rootDir>/tests/helpers/jest-globals-setup.ts"],
   verbose: false,
   testEnvironment: "node",
+  extensionsToTreatAsEsm: [".ts"],
+  moduleNameMapper: {
+    "^(\\.{1,2}/.*)\\.js$": "$1",
+  },
   transform: {
-    // '^.+\\.[tj]sx?$' to process js/ts with `ts-jest`
-    // '^.+\\.m?[tj]sx?$' to process js/ts/mjs/mts with `ts-jest`
     "^.+\\.tsx?$": [
       "ts-jest",
       {
-        // ts-jest configuration goes here
+        useESM: true,
         tsconfig: "<rootDir>/tests/tsconfig.json",
       },
     ],

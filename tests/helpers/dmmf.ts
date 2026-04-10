@@ -1,5 +1,7 @@
 import type { DMMF as PrismaDMMF } from "@prisma/generator-helper";
-import { getDMMF } from "@prisma/internals";
+import pkg from "@prisma/internals";
+
+const { getDMMF } = pkg;
 
 export default async function getPrismaClientDmmfFromPrismaSchema(
   prismaSchema: string,
@@ -10,10 +12,9 @@ export default async function getPrismaClientDmmfFromPrismaSchema(
   const datamodelWithGeneratorBlock = /* prisma */ `
     datasource db {
       provider = "${provider}"
-      url      = env("DATABASE_URL")
     }
     generator client {
-      provider = "prisma-client-js"
+      provider = "prisma-client"
       ${
         previewFeaturesToEmit.length > 0
           ? `previewFeatures = [${previewFeaturesToEmit
@@ -27,5 +28,5 @@ export default async function getPrismaClientDmmfFromPrismaSchema(
   return await getDMMF({
     datamodel: datamodelWithGeneratorBlock,
     previewFeatures,
-  });
+  } as never);
 }

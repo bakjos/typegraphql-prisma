@@ -5,6 +5,7 @@ import { graphql, GraphQLSchema } from "graphql";
 
 import generateArtifactsDirPath from "../helpers/artifacts-dir";
 import { generateCodeFromSchema } from "../helpers/generate-code";
+import loadGeneratedModule from "../helpers/load-generated-module";
 
 describe("crud resolvers execution", () => {
   let outputDirPath: string;
@@ -23,7 +24,7 @@ describe("crud resolvers execution", () => {
         }
       `;
       await generateCodeFromSchema(prismaSchema, { outputDirPath });
-      const { UserCrudResolver } = require(
+      const { UserCrudResolver } = await loadGeneratedModule(
         outputDirPath + "/resolvers/crud/User/UserCrudResolver.ts",
       );
 
@@ -352,7 +353,7 @@ describe("crud resolvers execution", () => {
           }
         `;
         await generateCodeFromSchema(prismaSchema, { outputDirPath });
-        const { FirstModelCrudResolver } = require(
+        const { FirstModelCrudResolver } = await loadGeneratedModule(
           outputDirPath +
             "/resolvers/crud/FirstModel/FirstModelCrudResolver.ts",
         );
@@ -412,7 +413,7 @@ describe("crud resolvers execution", () => {
         }
       `;
       await generateCodeFromSchema(prismaSchema, { outputDirPath });
-      const { UserCrudResolver } = require(
+      const { UserCrudResolver } = await loadGeneratedModule(
         outputDirPath + "/resolvers/crud/User/UserCrudResolver.ts",
       );
 
