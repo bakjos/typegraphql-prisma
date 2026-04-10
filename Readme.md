@@ -13,6 +13,8 @@ Prisma generator to emit TypeGraphQL types and CRUD resolvers from your Prisma s
 
 The documentation, installation guide, detailed description of the API and all of its features is [available on the website](https://prisma.typegraphql.com).
 
+This fork also documents **relation resolver strategies** (batching-friendly `findMany`, optional DataLoader hooks) in [docs/relation-resolvers.md](docs/relation-resolvers.md).
+
 ## Examples
 
 You can check out some usage examples on this repo:

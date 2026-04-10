@@ -72,16 +72,28 @@ export function generateCustomScalarsImport(
   });
 }
 
-export function generateHelpersFileImport(sourceFile: SourceFile, level = 0) {
+export function generateHelpersFileImport(
+  sourceFile: SourceFile,
+  level = 0,
+  relationResolverExtras = false,
+) {
+  const namedImports = [
+    "transformInfoIntoPrismaArgs",
+    "getPrismaFromContext",
+    "transformCountFieldIntoSelectRelationsCount",
+  ];
+  if (relationResolverExtras) {
+    namedImports.push(
+      "mergeRelationListFindManyArgs",
+      "isDefaultRelationListArgs",
+      "getRelationListLoader",
+    );
+  }
   sourceFile.addImportDeclaration({
     moduleSpecifier:
       (level === 0 ? "./" : "") +
       path.posix.join(...Array(level).fill(".."), "helpers"),
-    namedImports: [
-      "transformInfoIntoPrismaArgs",
-      "getPrismaFromContext",
-      "transformCountFieldIntoSelectRelationsCount",
-    ],
+    namedImports,
   });
 }
 

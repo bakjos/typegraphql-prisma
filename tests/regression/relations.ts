@@ -517,4 +517,89 @@ describe("relations resolvers generation", () => {
       );
     });
   });
+
+  describe("when relationResolverStrategy is prisma-default", () => {
+    it("should emit parent findUniqueOrThrow for one-to-many list relations", async () => {
+      const schema = /* prisma */ `
+        model User {
+          id    Int    @id @default(autoincrement())
+          posts Post[]
+        }
+        model Post {
+          id       Int  @id @default(autoincrement())
+          author   User @relation(fields: [authorId], references: [id])
+          authorId Int
+        }
+      `;
+
+      await generateCodeFromSchema(schema, {
+        outputDirPath,
+        relationResolverStrategy: "prisma-default",
+      });
+      const userRelationsResolverTSFile = await readGeneratedFile(
+        "/resolvers/relations/User/UserRelationsResolver.ts",
+      );
+
+      expect(userRelationsResolverTSFile).toContain("findUniqueOrThrow");
+      expect(userRelationsResolverTSFile).not.toContain(
+        "mergeRelationListFindManyArgs",
+      );
+    });
+  });
+
+  describe("when relationResolverStrategy is child-find-many", () => {
+    it("should emit child delegate findMany for one-to-many list relations", async () => {
+      const schema = /* prisma */ `
+        model User {
+          id    Int    @id @default(autoincrement())
+          posts Post[]
+        }
+        model Post {
+          id       Int  @id @default(autoincrement())
+          author   User @relation(fields: [authorId], references: [id])
+          authorId Int
+        }
+      `;
+
+      await generateCodeFromSchema(schema, {
+        outputDirPath,
+        relationResolverStrategy: "child-find-many",
+      });
+      const userRelationsResolverTSFile = await readGeneratedFile(
+        "/resolvers/relations/User/UserRelationsResolver.ts",
+      );
+
+      expect(userRelationsResolverTSFile).toContain("mergeRelationListFindManyArgs");
+      expect(userRelationsResolverTSFile).toContain(".findMany(");
+      expect(userRelationsResolverTSFile).not.toContain("findUniqueOrThrow");
+    });
+  });
+
+  describe("when relationResolverStrategy is loader-or-fallback", () => {
+    it("should emit loader lookup and child findMany fallback for list relations", async () => {
+      const schema = /* prisma */ `
+        model User {
+          id    Int    @id @default(autoincrement())
+          posts Post[]
+        }
+        model Post {
+          id       Int  @id @default(autoincrement())
+          author   User @relation(fields: [authorId], references: [id])
+          authorId Int
+        }
+      `;
+
+      await generateCodeFromSchema(schema, {
+        outputDirPath,
+        relationResolverStrategy: "loader-or-fallback",
+      });
+      const userRelationsResolverTSFile = await readGeneratedFile(
+        "/resolvers/relations/User/UserRelationsResolver.ts",
+      );
+
+      expect(userRelationsResolverTSFile).toContain("getRelationListLoader");
+      expect(userRelationsResolverTSFile).toContain("isDefaultRelationListArgs");
+      expect(userRelationsResolverTSFile).toContain("mergeRelationListFindManyArgs");
+    });
+  });
 });

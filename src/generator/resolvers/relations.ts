@@ -18,6 +18,116 @@ import {
 import { DmmfDocument } from "../dmmf/dmmf-document";
 import { DMMF } from "../dmmf/types";
 import { GeneratorOptions } from "../options";
+import { tryResolveChildFindMany } from "./relation-where-from-dmmf";
+
+function relationFieldUsesHelperImports(
+  dmmfDocument: DmmfDocument,
+  generatorOptions: GeneratorOptions,
+  model: DMMF.Model,
+  field: DMMF.RelationField,
+): boolean {
+  const strategy = generatorOptions.relationResolverStrategy;
+  if (strategy === "prisma-default") {
+    return false;
+  }
+  if (strategy === "loader-or-fallback" && field.isList) {
+    return true;
+  }
+  if (
+    strategy === "child-find-many" &&
+    tryResolveChildFindMany(dmmfDocument, model, field) !== undefined
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function parentKeyExprForLoader(
+  rootArgName: string,
+  singleFilterField: DMMF.ModelField | undefined,
+  compositeFilterFields: DMMF.ModelField[],
+): string {
+  if (singleFilterField) {
+    return `${rootArgName}.${singleFilterField.name}`;
+  }
+  if (compositeFilterFields.length > 0) {
+    return `{ ${compositeFilterFields.map(f => `${f.name}: ${rootArgName}.${f.name}`).join(", ")} }`;
+  }
+  throw new Error(
+    "Unexpected error: cannot build parent key for relation loader (no id or composite fields)",
+  );
+}
+
+function buildRelationResolverStatements(
+  dmmfDocument: DmmfDocument,
+  generatorOptions: GeneratorOptions,
+  model: DMMF.Model,
+  field: DMMF.RelationField,
+  rootArgName: string,
+  whereConditionString: string,
+  singleFilterField: DMMF.ModelField | undefined,
+  compositeFilterFields: DMMF.ModelField[],
+): string {
+  const strategy = generatorOptions.relationResolverStrategy;
+  const methodName = field.typeFieldAlias ?? field.name;
+  const prismaDelegateName = field.name;
+
+  const prismaDefaultBody = `return getPrismaFromContext(ctx).${camelCase(
+    model.name,
+  )}.findUniqueOrThrow({
+              where: {${whereConditionString}},
+            }).${prismaDelegateName}({ ${field.argsTypeName ? "\n...args," : ""}
+              ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
+            });`;
+
+  const childResolution = tryResolveChildFindMany(
+    dmmfDocument,
+    model,
+    field,
+  );
+  const useOptimizedChildPath =
+    childResolution &&
+    (strategy === "child-find-many" || strategy === "loader-or-fallback");
+
+  const childFindManyBody = childResolution
+    ? `return getPrismaFromContext(ctx).${
+        childResolution.childCollectionName
+      }.findMany(
+              mergeRelationListFindManyArgs(
+                {
+                  ${childResolution.fkWhereLines}
+                },
+                ${field.argsTypeName ? "(args as any)" : "undefined"},
+                _count,
+              ) as any,
+            );`
+    : null;
+
+  let loaderPrefix = "";
+  if (strategy === "loader-or-fallback" && field.isList) {
+    const parentKey = parentKeyExprForLoader(
+      rootArgName,
+      singleFilterField,
+      compositeFilterFields,
+    );
+    loaderPrefix = `const __relationLoader = getRelationListLoader(ctx, "${model.typeName}", "${methodName}");
+            const __relationArgs = ${field.argsTypeName ? "(args as any)" : "undefined"};
+            if (isDefaultRelationListArgs(__relationArgs) && __relationLoader !== undefined) {
+              return __relationLoader.load(${parentKey}) as any;
+            }
+            `;
+  }
+
+  let mainBlock: string;
+  if (useOptimizedChildPath && childFindManyBody) {
+    mainBlock = childFindManyBody;
+  } else {
+    mainBlock = prismaDefaultBody;
+  }
+
+  return `const { _count } = transformInfoIntoPrismaArgs(info);
+            ${loaderPrefix}${mainBlock}`;
+}
 
 export default function generateRelationsResolverClassesFromModel(
   project: Project,
@@ -65,7 +175,18 @@ export default function generateRelationsResolverClassesFromModel(
     .filter(it => it.argsTypeName !== undefined)
     .map(it => it.argsTypeName!);
   generateArgsImports(sourceFile, argTypeNames, 0);
-  generateHelpersFileImport(sourceFile, 3);
+  generateHelpersFileImport(
+    sourceFile,
+    3,
+    relationFields.some(field =>
+      relationFieldUsesHelperImports(
+        dmmfDocument,
+        generatorOptions,
+        model,
+        field,
+      ),
+    ),
+  );
 
   sourceFile.addClass({
     name: resolverName,
@@ -153,16 +274,17 @@ export default function generateRelationsResolverClassesFromModel(
                   },
                 ]),
           ],
-          // TODO: refactor to AST
           statements: [
-            /* ts */ ` const { _count } = transformInfoIntoPrismaArgs(info);
-            return getPrismaFromContext(ctx).${camelCase(
-              model.name,
-            )}.findUniqueOrThrow({
-              where: {${whereConditionString}},
-            }).${field.name}({ ${field.argsTypeName ? "\n...args," : ""}
-              ...(_count && transformCountFieldIntoSelectRelationsCount(_count)),
-            });`,
+            buildRelationResolverStatements(
+              dmmfDocument,
+              generatorOptions,
+              model,
+              field,
+              rootArgName,
+              whereConditionString,
+              singleFilterField,
+              compositeFilterFields,
+            ),
           ],
         };
       },

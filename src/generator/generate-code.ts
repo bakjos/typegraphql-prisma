@@ -87,6 +87,8 @@ export default async function generateCode(
         ? "@prisma/client"
         : undefined,
     formatGeneratedCode: baseOptions.formatGeneratedCode ?? "tsc", // default for backward compatibility
+    relationResolverStrategy:
+      baseOptions.relationResolverStrategy ?? "prisma-default",
   };
 
   const baseDirPath = options.outputDirPath;

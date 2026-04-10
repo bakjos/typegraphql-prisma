@@ -78,6 +78,16 @@ export async function generate(options: GeneratorOptions) {
         ["prettier", "tsc"] as const,
       ),
     emitIsAbstract: parseStringBoolean(generatorConfig.emitIsAbstract) ?? false,
+    relationResolverStrategy:
+      parseStringEnum(
+        generatorConfig.relationResolverStrategy,
+        "relationResolverStrategy",
+        [
+          "prisma-default",
+          "child-find-many",
+          "loader-or-fallback",
+        ] as const,
+      ) ?? "prisma-default",
   };
   const internalConfig: InternalGeneratorOptions = {
     outputDirPath: outputDir,

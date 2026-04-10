@@ -74,4 +74,66 @@ export function generateHelpersFile(
       }
     }
   `);
+
+  sourceFile.addStatements(/* ts */ `
+    export function isDefaultRelationListArgs(args: unknown): boolean {
+      if (args === undefined || args === null) {
+        return true;
+      }
+      if (typeof args !== "object" || Array.isArray(args)) {
+        return false;
+      }
+      return Object.values(args as Record<string, unknown>).every(
+        v => v === undefined || v === null,
+      );
+    }
+  `);
+
+  sourceFile.addStatements(/* ts */ `
+    export function getRelationListLoader(
+      ctx: any,
+      parentModelTypeName: string,
+      relationFieldName: string,
+    ):
+      | { load: (key: unknown) => Promise<unknown> }
+      | undefined {
+      const loaders = ctx?.loaders;
+      if (!loaders || typeof loaders !== "object") {
+        return undefined;
+      }
+      const key =
+        parentModelTypeName + "Relations_" + relationFieldName;
+      const loader = (loaders as Record<string, unknown>)[key];
+      if (
+        loader &&
+        typeof loader === "object" &&
+        typeof (loader as { load?: unknown }).load === "function"
+      ) {
+        return loader as { load: (key: unknown) => Promise<unknown> };
+      }
+      return undefined;
+    }
+  `);
+
+  sourceFile.addStatements(/* ts */ `
+    export function mergeRelationListFindManyArgs(
+      fkWhere: Record<string, unknown>,
+      relationArgs: Record<string, unknown> | undefined,
+      _count: Record<string, any> | undefined,
+    ): Record<string, unknown> {
+      const rel = relationArgs ?? {};
+      const { where: relWhere, ...rest } = rel;
+      const countPart =
+        _count && transformCountFieldIntoSelectRelationsCount(_count);
+      const mergedWhere =
+        relWhere !== undefined && relWhere !== null
+          ? { AND: [fkWhere, relWhere] }
+          : fkWhere;
+      return {
+        ...rest,
+        where: mergedWhere,
+        ...(countPart ?? {}),
+      };
+    }
+  `);
 }

@@ -1,5 +1,11 @@
 import { EmitBlockKind } from "./emit-block";
 
+/** How relation `@FieldResolver` methods call Prisma (see docs/relation-resolvers.md). */
+export type RelationResolverStrategy =
+  | "prisma-default"
+  | "child-find-many"
+  | "loader-or-fallback";
+
 export interface ExternalGeneratorOptions {
   emitDMMF?: boolean;
   emitTranspiledCode?: boolean;
@@ -16,6 +22,8 @@ export interface ExternalGeneratorOptions {
   omitOutputFieldsByDefault?: string[];
   formatGeneratedCode?: boolean | "prettier" | "tsc";
   emitIsAbstract?: boolean;
+  /** @default prisma-default */
+  relationResolverStrategy?: RelationResolverStrategy;
 }
 
 export interface InternalGeneratorOptions {
@@ -30,4 +38,5 @@ export interface GeneratorOptions
   contextPrismaKey: string;
   relativePrismaOutputPath: string;
   absolutePrismaOutputPath: string | undefined;
+  relationResolverStrategy: RelationResolverStrategy;
 }
