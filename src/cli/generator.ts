@@ -9,5 +9,13 @@ generatorHandler({
     prettyName: "TypeGraphQL integration",
     requiresGenerators: ["prisma-client"],
   }),
-  onGenerate: generate,
+  onGenerate: async options => {
+    try {
+      return await generate(options);
+    } finally {
+      // Exit once the response is written: Prisma ends generators with SIGTERM,
+      // which sandboxed builds can deny (EACCES), leaving Prisma waiting forever.
+      setImmediate(() => process.exit(0));
+    }
+  },
 });
